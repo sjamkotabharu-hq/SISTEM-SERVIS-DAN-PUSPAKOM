@@ -968,16 +968,11 @@ display: block !important;
 
 </div>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Kos Penyelenggaraan</p>
                                 <h3 id="analyticsTotalCost" class="text-3xl font-heading font-bold text-navy-950 mt-1">RM 0.00</h3>
                                 <p class="text-xs text-slate-500 mt-1">Keseluruhan kos servis armada</p>
-                            </div>
-                            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Purata Kos Seunit</p>
-                                <h3 id="analyticsAvgCost" class="text-3xl font-heading font-bold text-gold-600 mt-1">RM 0.00</h3>
-                                <p class="text-xs text-slate-500 mt-1">Bagi setiap kenderaan</p>
                             </div>
                             <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Servis Direkod</p>
@@ -4220,8 +4215,6 @@ tbody.appendChild(row);
 
         const count = records.length;
 
-        const average = count > 0 ? cost / count : 0;
-
         const card = document.createElement('div');
 
         card.className =
@@ -4241,19 +4234,11 @@ tbody.appendChild(row);
 
             </div>
 
-            <div class="grid grid-cols-3 gap-2">
-
+            <div class="grid grid-cols-2 gap-3">
                 <div class="bg-slate-50 rounded-xl p-3">
                     <p class="text-xs text-slate-500">Jumlah Kos</p>
                     <p class="font-bold text-navy-950 text-sm break-words">
                         ${formatRM(cost)}
-                    </p>
-                </div>
-
-                <div class="bg-slate-50 rounded-xl p-3">
-                    <p class="text-xs text-slate-500">Purata / Servis</p>
-                    <p class="font-bold text-gold-600 text-sm break-words">
-                        ${formatRM(average)}
                     </p>
                 </div>
 
