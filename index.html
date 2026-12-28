@@ -1622,8 +1622,15 @@ display: block !important;
 </div>
                 <div class="flex justify-end gap-2 pt-3">
                     <button type="button" onclick="closeModal('maintenanceModal')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all">Batal</button>
-                    <button type="submit" class="px-4 py-2 bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-semibold rounded-xl transition-all shadow-sm">Simpan Servis</button>
-                </div>
+                    <button type="submit"
+    id="saveMaintenanceBtn"
+    class="px-4 py-2 bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-semibold rounded-xl transition-all shadow-sm">
+
+    <i class="fa-solid fa-floppy-disk mr-1"></i>
+    Simpan Servis
+
+</button>          
+      </div>
             </form>
         </div>
     </div>
@@ -4845,24 +4852,24 @@ authPromise.then(() => {
 }).catch(reportError);
 
 async function performWrite(operation) {
+
     try {
+
+        // Tunggu Firebase Authentication sahaja
         await authPromise;
 
-        if (!ambulancesLoaded || !maintenanceLoaded) {
-            throw new Error(
-                'Rekod masih dimuatkan. Cuba semula sebentar lagi.'
-            );
-        }
-
+        // Terus jalankan operasi Firestore
         await operation();
+
         return true;
 
     } catch (error) {
+
         reportError(error);
+
         return false;
     }
 }
-
 const value = id =>
     document.getElementById(id).value.trim();
 
@@ -5193,33 +5200,68 @@ async function sjamUploadToDrive(file, recordId, regNo) {
 }
 
 // TAMBAH / EDIT SERVIS
+
 window.saveMaintenance = async function(event) {
+
     event.preventDefault();
 
-    const editId = value('editMaintId');
-    const id = editId || newId('maint');
+    const btn = document.getElementById('saveMaintenanceBtn');
 
+    // Elakkan klik berulang
+    if (btn.disabled) return;
 
-    const record = {
-        ambulanceId: value('maintAmbulanceId'),
-        type: value('maintType'),
-        date: value('maintDate'),
-        odometer: value('maintOdometer'),
-        cost: value('maintCost'),
-        nextDate: value('maintNextDate'),
-        notes: value('maintNotes')
-    };
+    const originalHTML = btn.innerHTML;
 
-    // SEMAK RESIT YANG DIPILIH
-    const receiptFile = window.getSjamReceiptFile();
+    function setLoading(message) {
 
-    if (receiptFile) {
+        btn.disabled = true;
 
-        const amb = ambulances.find(
-            a => a.id === record.ambulanceId
+        btn.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+            ${message}
+        `;
+
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+    }
+
+    function resetButton() {
+
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+
+        btn.classList.remove(
+            'opacity-70',
+            'cursor-not-allowed'
         );
+    }
 
-        try {
+    try {
+
+        const editId = value('editMaintId');
+        const id = editId || newId('maint');
+
+        const record = {
+            ambulanceId: value('maintAmbulanceId'),
+            type: value('maintType'),
+            date: value('maintDate'),
+            odometer: value('maintOdometer'),
+            cost: value('maintCost'),
+            nextDate: value('maintNextDate'),
+            notes: value('maintNotes')
+        };
+
+        // Ambil fail resit
+        const receiptFile = window.getSjamReceiptFile();
+
+        // LANGKAH A: MUAT NAIK RESIT
+        if (receiptFile) {
+
+            setLoading('Memuat naik resit...');
+
+            const amb = ambulances.find(
+                a => a.id === record.ambulanceId
+            );
+
             const uploaded = await sjamUploadToDrive(
                 receiptFile,
                 id,
@@ -5227,46 +5269,67 @@ window.saveMaintenance = async function(event) {
             );
 
             record.receiptFileId = uploaded.fileId;
-            record.receiptUrl = uploaded.fileUrl ||
+
+            record.receiptUrl =
+                uploaded.fileUrl ||
                 uploaded.url ||
                 'https://drive.google.com/file/d/' +
                 uploaded.fileId + '/view';
 
             record.receiptFileName = receiptFile.name;
-
-        } catch (error) {
-
-            window.showMessage(
-                'Muat Naik Resit Gagal',
-                error.message,
-                'error'
-            );
-
-            return;
         }
+
+        // LANGKAH B: SIMPAN FIREBASE
+        setLoading('Menyimpan rekod...');
+
+        const success = await performWrite(() => {
+
+            return editId
+
+                ? updateDoc(
+                    doc(db, 'maintenanceRecords', id),
+                    record
+                )
+
+                : setDoc(
+                    doc(db, 'maintenanceRecords', id),
+                    {
+                        id,
+                        ...record
+                    }
+                );
+
+        });
+
+        if (!success) return;
+
+        // SIMPANAN BERJAYA
+        sjamClearReceipt();
+
+        window.closeModal('maintenanceModal');
+
+        window.showMessage(
+            'Berjaya!',
+            'Rekod servis telah disimpan dalam Firebase.',
+            'success'
+        );
+
+    } catch (error) {
+
+        console.error('Simpan Servis:', error);
+
+        window.showMessage(
+            'Gagal Menyimpan',
+            error.message || 'Sila cuba semula.',
+            'error'
+        );
+
+    } finally {
+
+        resetButton();
+
     }
 
-    const success = await performWrite(() =>
-
-            editId
-            ? updateDoc(doc(db, 'maintenanceRecords', id), record)
-            : setDoc(doc(db, 'maintenanceRecords', id), {
-                id,
-                ...record
-            })
-    );
-
-       if (!success) return;
-
-    sjamClearReceipt();
-
-    window.closeModal('maintenanceModal');
-
-    window.showMessage(
-        'Berjaya!',
-        'Rekod servis telah disimpan dalam Firebase.',
-        'success'
-    );
 };
 
 // PADAM SERVIS
@@ -5327,6 +5390,3 @@ window.savePuspakom = async function(event) {
 </script>
 </body>
 </html>
-
-
-
