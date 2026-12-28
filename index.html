@@ -4178,16 +4178,12 @@ tbody.appendChild(row);
         (sum, m) => sum + (Number(m.cost) || 0), 0
     );
 
-    const avg = ambulances.length > 0
-        ? totalCost / ambulances.length
-        : 0;
+    
 
     document.getElementById('analyticsTotalCost').textContent =
         formatRM(totalCost);
 
-    document.getElementById('analyticsAvgCost').textContent =
-        formatRM(avg);
-
+   
     document.getElementById('analyticsTotalServices').textContent =
         filteredRecords.length;
 
@@ -5375,6 +5371,4 @@ window.savePuspakom = async function(event) {
 </script>
 </body>
 </html>
-
-
 
