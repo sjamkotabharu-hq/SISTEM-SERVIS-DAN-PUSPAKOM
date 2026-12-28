@@ -427,6 +427,88 @@ display: block !important;
                             </div>
                         </div>
 
+<!-- ========================================== -->
+<!-- REKOD PENYELENGGARAAN TERKINI - DASHBOARD -->
+<!-- ========================================== -->
+
+<div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
+
+    <!-- HEADER -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+
+        <div class="flex items-center gap-3">
+
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                <i class="fa-solid fa-clipboard-list text-lg"></i>
+            </div>
+
+            <div>
+                <h3 class="font-heading font-bold text-navy-950 text-lg">
+                    Rekod Penyelenggaraan Terkini
+                </h3>
+
+                <p class="text-xs text-slate-500 mt-1">
+                    Sejarah servis dan pembaikan ambulans
+                </p>
+            </div>
+
+        </div>
+
+        <button type="button"
+            onclick="switchTab('maintenance')"
+            class="bg-navy-900 hover:bg-navy-800 text-white px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2">
+
+            Lihat Semua Rekod
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+    <!-- JUMLAH REKOD -->
+    <div class="flex items-center justify-between bg-slate-50 rounded-xl p-3 mb-4">
+
+        <div>
+            <p class="text-xs text-slate-500">
+                Jumlah Keseluruhan Rekod Servis
+            </p>
+
+            <p id="dashboardMaintenanceTotal"
+                class="font-heading font-bold text-navy-950 text-xl mt-1">
+                0
+            </p>
+        </div>
+
+        <div class="w-10 h-10 rounded-xl bg-white text-gold-600 flex items-center justify-center">
+            <i class="fa-solid fa-file-invoice text-lg"></i>
+        </div>
+
+    </div>
+
+    <!-- SENARAI REKOD TERKINI -->
+    <div id="dashboardMaintenanceList"
+        class="space-y-3">
+
+        <!-- DIISI SECARA AUTOMATIK MELALUI FIREBASE -->
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="border-t border-slate-100 mt-4 pt-4">
+
+        <button type="button"
+            onclick="switchTab('maintenance')"
+            class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-xs flex items-center justify-center gap-2">
+
+            <i class="fa-solid fa-folder-open"></i>
+            BUKA SEJARAH PENYELENGGARAAN
+
+        </button>
+
+    </div>
+
+</div>
+
 <!-- Smart Countdown & Upcoming Timeline Section -->
                         <div class="grid grid-cols-1 2xl:grid-cols-3 gap-5">
 
@@ -1628,6 +1710,242 @@ display: block !important;
     </div>
 </div>
 
+<!-- ====================================== -->
+<!-- MODAL VIEW MAKLUMAT PENYELENGGARAAN -->
+<!-- ====================================== -->
+
+<div id="maintenanceViewModal"
+     class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-3 sm:p-4">
+
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-5">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+
+            <div>
+                <h3 class="font-heading font-bold text-navy-950 text-lg">
+                    <i class="fa-solid fa-file-invoice text-gold-600 mr-2"></i>
+                    Maklumat Rekod Servis
+                </h3>
+
+                <p class="text-xs text-slate-500 mt-1">
+                    Sejarah penyelenggaraan SJAM Kota Bharu
+                </p>
+            </div>
+
+            <button type="button"
+                onclick="closeModal('maintenanceViewModal')"
+                class="text-slate-400 hover:text-red-500 p-2">
+
+                <i class="fa-solid fa-xmark text-lg"></i>
+
+            </button>
+
+        </div>
+
+        <!-- MAKLUMAT KENDERAAN -->
+        <div class="bg-navy-900 rounded-xl p-4 text-white">
+
+            <p class="text-xs text-slate-300">
+                No. Pendaftaran Ambulans
+            </p>
+
+            <h2 id="viewMaintRegNo"
+                class="font-heading font-bold text-2xl text-gold-400 mt-1">
+                -
+            </h2>
+
+            <p id="viewMaintModel"
+                class="text-xs text-slate-300 mt-1">
+                -
+            </p>
+
+        </div>
+
+        <!-- BUTIRAN SERVIS -->
+        <div class="space-y-4">
+
+            <h4 class="font-bold text-navy-950 text-sm border-b pb-2">
+                Butiran Penyelenggaraan
+            </h4>
+
+            <div>
+                <p class="text-xs text-slate-500">Jenis Servis</p>
+                <p id="viewMaintType"
+                   class="font-semibold text-sm text-navy-950 mt-1">
+                    -
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <div>
+                    <p class="text-xs text-slate-500">Tarikh Servis</p>
+                    <p id="viewMaintDate"
+                       class="font-semibold text-sm mt-1">
+                        -
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-500">Odometer</p>
+                    <p id="viewMaintOdometer"
+                       class="font-semibold text-sm mt-1">
+                        -
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-500">Kos Servis</p>
+                    <p id="viewMaintCost"
+                       class="font-bold text-gold-600 text-lg mt-1">
+                        -
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-500">Servis Seterusnya</p>
+                    <p id="viewMaintNextDate"
+                       class="font-semibold text-sm text-blue-600 mt-1">
+                        -
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- CATATAN -->
+            <div class="bg-slate-50 rounded-xl p-3">
+
+                <p class="text-xs font-semibold text-slate-500">
+                    Catatan / Juruteknik
+                </p>
+
+                <p id="viewMaintNotes"
+                   class="text-sm text-slate-700 mt-2 whitespace-pre-wrap">
+                    -
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RESIT ASAL -->
+<div class="border border-slate-200 rounded-xl p-4 space-y-3">
+
+    <div class="flex items-center gap-2">
+
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i class="fa-solid fa-file-invoice text-lg"></i>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-navy-950 text-sm">
+                Resit / Invois Asal
+            </h4>
+
+            <p id="viewMaintReceiptStatus"
+               class="text-xs text-slate-500 mt-1">
+                Menyemak resit...
+            </p>
+        </div>
+
+    </div>
+
+    <p id="viewMaintReceiptName"
+       class="text-xs text-slate-600 break-all">
+    </p>
+
+    <!-- GAMBAR KECIL RESIT -->
+    <button type="button"
+        id="viewMaintReceiptImageButton"
+        onclick="openReceiptImage(currentViewingMaintenanceId)"
+        class="hidden w-full text-left">
+
+        <img id="viewMaintReceiptThumbnail"
+            class="w-full max-h-64 object-contain rounded-xl border border-slate-200 bg-slate-50 p-2"
+            alt="Gambar resit asal">
+
+        <p class="text-center text-xs text-emerald-700 font-semibold mt-2">
+            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>
+            Tekan gambar untuk lihat saiz penuh
+        </p>
+
+    </button>
+
+    <button type="button"
+        id="viewMaintPrintButton"
+        onclick="printMaintenanceReceipt(currentViewingMaintenanceId)"
+        class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm">
+
+        <i class="fa-solid fa-print mr-2"></i>
+        BUKA / CETAK RESIT ASAL
+
+    </button>
+
+</div>
+        <!-- FOOTER -->
+        <button type="button"
+            onclick="closeModal('maintenanceViewModal')"
+            class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl text-sm">
+
+            Tutup
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- PAPARAN GAMBAR RESIT SAIZ BESAR -->
+<!-- ================================= -->
+
+<div id="receiptImageModal"
+     class="fixed inset-0 z-[80] hidden bg-navy-950/95 flex flex-col items-center justify-center p-3">
+
+    <!-- HEADER -->
+    <div class="w-full max-w-3xl flex items-center justify-between text-white mb-3">
+
+        <h3 class="font-bold text-sm">
+            <i class="fa-solid fa-file-invoice mr-2 text-gold-400"></i>
+            Gambar Resit Asal
+        </h3>
+
+        <button type="button"
+            onclick="closeModal('receiptImageModal')"
+            class="w-10 h-10 rounded-full bg-white/10 hover:bg-red-500 flex items-center justify-center">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <!-- GAMBAR BESAR -->
+    <div class="flex-1 w-full max-w-3xl min-h-0 flex items-center justify-center">
+
+        <img id="receiptImageFull"
+            alt="Resit asal"
+            class="max-w-full max-h-full object-contain rounded-lg bg-white">
+
+    </div>
+
+    <!-- BUTANG CETAK -->
+    <div class="w-full max-w-3xl py-4">
+
+        <button type="button"
+            onclick="printMaintenanceReceipt(currentViewingMaintenanceId)"
+            class="w-full bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold py-4 rounded-xl">
+
+            <i class="fa-solid fa-print mr-2"></i>
+            PRINT RESIT
+
+        </button>
+
+    </div>
+
+</div>
+
 <!-- Modal: Custom Message Box (No alert() used) -->
     <div id="messageModal" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
@@ -1751,7 +2069,10 @@ function saveData() {
 
     renderDashboardStats();
 
-    renderSmartCountdown();
+// PAPAR REKOD PENYELENGGARAAN TERKINI
+renderDashboardMaintenance();
+
+renderSmartCountdown();
 
     renderCalendar();
 
@@ -1846,6 +2167,220 @@ ambulances.forEach(amb => {
                 alertBanner.classList.add('hidden');
             }
         }
+
+// ==========================================
+// DASHBOARD - REKOD PENYELENGGARAAN TERKINI
+// ==========================================
+
+function renderDashboardMaintenance() {
+
+    const container = document.getElementById(
+        'dashboardMaintenanceList'
+    );
+
+    const totalElement = document.getElementById(
+        'dashboardMaintenanceTotal'
+    );
+
+    if (!container || !totalElement) return;
+
+    // JUMLAH KESELURUHAN REKOD
+    totalElement.textContent =
+        maintenanceRecords.length.toLocaleString('ms-MY');
+
+    container.innerHTML = '';
+
+    // JIKA TIADA REKOD
+    if (maintenanceRecords.length === 0) {
+
+        container.innerHTML = `
+            <div class="text-center py-8 bg-slate-50 rounded-xl">
+
+                <i class="fa-solid fa-folder-open text-3xl text-slate-300"></i>
+
+                <h4 class="font-bold text-navy-950 text-sm mt-3">
+                    Belum Ada Rekod Penyelenggaraan
+                </h4>
+
+                <p class="text-xs text-slate-500 mt-2">
+                    Rekod servis akan dipaparkan di sini selepas disimpan.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    // FORMAT TARIKH
+    function formatDate(date) {
+
+        if (!date) return '-';
+
+        const match =
+            /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date));
+
+        return match
+            ? `${match[3]}/${match[2]}/${match[1]}`
+            : String(date);
+    }
+
+    // SUSUN REKOD TERBARU DAHULU
+    const latestRecords = [...maintenanceRecords]
+        .sort((a, b) =>
+            String(b.date || '').localeCompare(
+                String(a.date || '')
+            )
+        )
+        .slice(0, 5);
+
+    latestRecords.forEach((m, index) => {
+
+        const amb = ambulances.find(
+            a => a.id === m.ambulanceId
+        );
+
+        const card = document.createElement('div');
+
+        card.className =
+            'border border-slate-200 rounded-xl p-3 sm:p-4 hover:border-gold-400 hover:shadow-sm transition-all';
+
+        card.innerHTML = `
+
+            <div class="flex items-start gap-3">
+
+                <!-- IKON -->
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+
+                    <i class="fa-solid fa-truck-medical"></i>
+
+                </div>
+
+                <!-- MAKLUMAT -->
+                <div class="flex-1 min-w-0">
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+
+                        <h4 class="dashboard-maint-reg font-bold text-navy-950 text-sm">
+                        </h4>
+
+                        <span class="text-[10px] text-slate-400">
+                            #${index + 1}
+                        </span>
+
+                    </div>
+
+                    <p class="dashboard-maint-model text-xs text-slate-500 mt-1">
+                    </p>
+
+                    <p class="dashboard-maint-type font-semibold text-slate-800 text-sm mt-3 break-words">
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-2 mt-3">
+
+                        <div>
+                            <p class="text-[10px] text-slate-400">
+                                Tarikh Servis
+                            </p>
+
+                            <p class="dashboard-maint-date text-xs font-semibold text-slate-700 mt-1">
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-[10px] text-slate-400">
+                                Kos Servis
+                            </p>
+
+                            <p class="dashboard-maint-cost text-xs font-bold text-gold-600 mt-1">
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- STATUS RESIT -->
+                    <div class="flex items-center gap-1 mt-3">
+
+                        <i class="dashboard-maint-icon fa-solid fa-file-invoice text-xs"></i>
+
+                        <span class="dashboard-maint-receipt text-[10px]">
+                        </span>
+
+                    </div>
+
+                    <!-- VIEW -->
+                    <div class="mt-3">
+
+                        <button type="button"
+                            class="dashboard-maint-view w-full sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-4 py-2 rounded-lg text-xs font-bold">
+
+                            <i class="fa-solid fa-eye mr-1"></i>
+                            VIEW MAKLUMAT & RESIT
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+        // ISI MAKLUMAT
+        card.querySelector('.dashboard-maint-reg')
+            .textContent = amb
+                ? amb.regNo
+                : 'Ambulans Dipadam';
+
+        card.querySelector('.dashboard-maint-model')
+            .textContent = amb
+                ? amb.model
+                : '';
+
+        card.querySelector('.dashboard-maint-type')
+            .textContent = m.type || '-';
+
+        card.querySelector('.dashboard-maint-date')
+            .textContent = formatDate(m.date);
+
+        const cost = Number(m.cost) || 0;
+
+        card.querySelector('.dashboard-maint-cost')
+            .textContent = cost.toLocaleString('ms-MY', {
+                style: 'currency',
+                currency: 'MYR'
+            });
+
+        const hasReceipt =
+            Boolean(m.receiptFileId || m.receiptUrl);
+
+        card.querySelector('.dashboard-maint-receipt')
+            .textContent = hasReceipt
+                ? 'Resit / Invois tersedia'
+                : 'Tiada resit dilampirkan';
+
+        if (!hasReceipt) {
+            card.querySelector('.dashboard-maint-icon')
+                .classList.add('text-slate-400');
+        } else {
+            card.querySelector('.dashboard-maint-icon')
+                .classList.add('text-emerald-600');
+        }
+
+        // SAMBUNG DENGAN FUNGSI VIEW SEDIA ADA
+        card.querySelector('.dashboard-maint-view')
+            .addEventListener('click', () => {
+
+                viewMaintenanceRecord(m.id);
+
+            });
+
+        container.appendChild(card);
+
+    });
+
+}
 
        function renderSmartCountdown() {
 
@@ -2732,24 +3267,33 @@ function renderMaintenanceMobileCards() {
                     <span class="sjam-maint-receipt"></span>
                 </span>
 
-                <div class="flex gap-2">
+                <div class="flex flex-wrap gap-2">
 
-                    <button type="button"
-                        class="sjam-maint-edit bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg text-xs font-semibold">
+    <!-- VIEW -->
+    <button type="button"
+        class="sjam-maint-view bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-xs font-semibold">
 
-                        <i class="fa-solid fa-pen mr-1"></i>
-                        Edit
-                    </button>
+        <i class="fa-solid fa-eye mr-1"></i>
+        View
+    </button>
 
-                    <button type="button"
-                        class="sjam-maint-delete bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold">
+    <!-- EDIT ASAL -->
+    <button type="button"
+        class="sjam-maint-edit bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg text-xs font-semibold">
 
-                        <i class="fa-solid fa-trash mr-1"></i>
-                        Padam
-                    </button>
+        <i class="fa-solid fa-pen mr-1"></i>
+        Edit
+    </button>
 
-                </div>
+    <!-- PADAM ASAL -->
+    <button type="button"
+        class="sjam-maint-delete bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-lg text-xs font-semibold">
 
+        <i class="fa-solid fa-trash mr-1"></i>
+        Padam
+    </button>
+
+</div>
             </div>
         `;
 
@@ -2823,11 +3367,18 @@ function renderMaintenanceMobileCards() {
                 : 'Tiada resit'
         );
 
-        // FUNGSI EDIT ASAL
-        card.querySelector('.sjam-maint-edit')
-            .addEventListener('click', () => {
-                openEditMaintenance(m.id);
-            });
+
+        // FUNGSI VIEW BAHARU
+card.querySelector('.sjam-maint-view')
+    .addEventListener('click', () => {
+        viewMaintenanceRecord(m.id);
+    });
+
+// FUNGSI EDIT ASAL
+card.querySelector('.sjam-maint-edit')
+    .addEventListener('click', () => {
+        openEditMaintenance(m.id);
+    });
 
         // FUNGSI PADAM ASAL
         card.querySelector('.sjam-maint-delete')
@@ -2862,15 +3413,368 @@ function renderMaintenanceMobileCards() {
                     <td class="py-4 px-4 text-slate-600">${Number(m.odometer).toLocaleString()} KM</td>
                     <td class="py-4 px-4 font-semibold text-navy-950">RM ${Number(m.cost).toFixed(2)}</td>
                     <td class="py-4 px-4 font-medium text-blue-600">${m.nextDate}</td>
-                    <td class="py-4 px-4 text-right space-x-2">
-                        <button onclick="openEditMaintenance('${m.id}')" class="text-xs font-semibold text-slate-600 hover:text-navy-950 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-all"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteMaintenance('${m.id}')" class="text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-all"><i class="fa-solid fa-trash"></i></button>
-                    </td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap space-x-1">
+
+    <!-- VIEW -->
+    <button
+        onclick="viewMaintenanceRecord('${m.id}')"
+        class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-2 rounded-lg">
+
+        <i class="fa-solid fa-eye"></i> View
+    </button>
+
+    <!-- EDIT -->
+    <button
+        onclick="openEditMaintenance('${m.id}')"
+        class="text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-lg">
+
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <!-- PADAM -->
+    <button
+        onclick="deleteMaintenance('${m.id}')"
+        class="text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg">
+
+        <i class="fa-solid fa-trash"></i> Padam
+    </button>
+
+</td>
                 `;
                 tbody.appendChild(row);
             });
         }
 
+// ==========================================
+// VIEW MAKLUMAT REKOD PENYELENGGARAAN
+// ==========================================
+
+let currentViewingMaintenanceId = null;
+
+
+function viewMaintenanceRecord(id) {
+
+    const m = maintenanceRecords.find(
+        item => item.id === id
+    );
+
+    if (!m) {
+
+        showMessage(
+            'Rekod Tidak Dijumpai',
+            'Maklumat penyelenggaraan tidak dapat dijumpai.',
+            'error'
+        );
+
+        return;
+    }
+
+    const amb = ambulances.find(
+        a => a.id === m.ambulanceId
+    );
+
+    currentViewingMaintenanceId = id;
+
+    // FORMAT TARIKH
+    function formatDate(date) {
+
+        if (!date) return '-';
+
+        const match =
+            /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date));
+
+        return match
+            ? `${match[3]}/${match[2]}/${match[1]}`
+            : String(date);
+    }
+
+    // FORMAT KOS
+    const cost = Number(m.cost);
+
+    const formattedCost =
+        'RM ' + (Number.isFinite(cost) ? cost : 0)
+        .toLocaleString('ms-MY', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    // PAPARKAN MAKLUMAT
+    const setText = (elementId, value) => {
+
+        document.getElementById(elementId)
+            .textContent = value;
+
+    };
+
+    setText(
+        'viewMaintRegNo',
+        amb ? amb.regNo : 'Ambulans Dipadam'
+    );
+
+    setText(
+        'viewMaintModel',
+        amb ? amb.model : '-'
+    );
+
+    setText(
+        'viewMaintType',
+        m.type || '-'
+    );
+
+    setText(
+        'viewMaintDate',
+        formatDate(m.date)
+    );
+
+    const km = Number(m.odometer);
+
+    setText(
+        'viewMaintOdometer',
+        m.odometer !== '' &&
+        m.odometer != null &&
+        Number.isFinite(km)
+            ? km.toLocaleString('ms-MY') + ' KM'
+            : '-'
+    );
+
+    setText(
+        'viewMaintCost',
+        formattedCost
+    );
+
+    setText(
+        'viewMaintNextDate',
+        formatDate(m.nextDate)
+    );
+
+    setText(
+        'viewMaintNotes',
+        m.notes || 'Tiada catatan'
+    );
+
+    // ==========================================
+// PAPAR GAMBAR RESIT ASAL
+// ==========================================
+
+const hasReceipt =
+    Boolean(m.receiptFileId || m.receiptUrl);
+
+const receiptButton =
+    document.getElementById('viewMaintPrintButton');
+
+const receiptStatus =
+    document.getElementById('viewMaintReceiptStatus');
+
+const receiptName =
+    document.getElementById('viewMaintReceiptName');
+
+const imageButton =
+    document.getElementById('viewMaintReceiptImageButton');
+
+const thumbnail =
+    document.getElementById('viewMaintReceiptThumbnail');
+
+imageButton.classList.add('hidden');
+receiptButton.classList.add('hidden');
+
+thumbnail.removeAttribute('src');
+
+if (hasReceipt) {
+
+    receiptStatus.textContent =
+        'Resit telah disimpan dalam Google Drive.';
+
+    receiptName.textContent =
+        m.receiptFileName || 'Resit Servis Asal';
+
+    receiptButton.classList.remove('hidden');
+
+    // SEMAK FORMAT GAMBAR
+    const filename =
+        m.receiptFileName || '';
+
+    const isImage =
+        /\.(jpg|jpeg|png|webp)$/i.test(filename);
+
+    if (isImage && m.receiptFileId) {
+
+        const imageURL =
+            'https://drive.google.com/thumbnail?id=' +
+            encodeURIComponent(m.receiptFileId) +
+            '&sz=w2000';
+
+        thumbnail.src = imageURL;
+
+        imageButton.classList.remove('hidden');
+
+    }
+
+} else {
+
+    receiptStatus.textContent =
+        'Tiada resit dilampirkan.';
+
+    receiptName.textContent = '';
+
+}
+    // BUKA MODAL VIEW
+    document.getElementById('maintenanceViewModal')
+        .classList.remove('hidden');
+
+}
+
+
+// ==========================================
+// BUKA GAMBAR RESIT ASAL
+// ==========================================
+
+function openReceiptImage(id) {
+
+    const m = maintenanceRecords.find(
+        item => item.id === id
+    );
+
+    if (!m || !m.receiptFileId) return;
+
+    const imageURL =
+        'https://drive.google.com/thumbnail?id=' +
+        encodeURIComponent(m.receiptFileId) +
+        '&sz=w2000';
+
+    const image =
+        document.getElementById('receiptImageFull');
+
+    image.onerror = function() {
+
+        showMessage(
+            'Gambar Tidak Dapat Dibuka',
+            'Semak kebenaran akses fail Google Drive.',
+            'error'
+        );
+
+    };
+
+    image.src = imageURL;
+
+    document.getElementById('receiptImageModal')
+        .classList.remove('hidden');
+
+}
+
+
+// ==========================================
+// CETAK GAMBAR RESIT
+// ==========================================
+
+function printMaintenanceReceipt(id) {
+
+    const m = maintenanceRecords.find(
+        item => item.id === id
+    );
+
+    if (!m) return;
+
+    if (!m.receiptFileId) {
+
+        showMessage(
+            'Resit Tiada',
+            'ID gambar resit tidak dijumpai.',
+            'error'
+        );
+
+        return;
+    }
+
+    const imageURL =
+        'https://drive.google.com/thumbnail?id=' +
+        encodeURIComponent(m.receiptFileId) +
+        '&sz=w2000';
+
+    const printWindow =
+        window.open('', '_blank');
+
+    if (!printWindow) {
+
+        showMessage(
+            'Pop-up Disekat',
+            'Benarkan pop-up pada pelayar untuk mencetak resit.',
+            'error'
+        );
+
+        return;
+    }
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Resit Servis SJAM</title>
+
+            <style>
+
+                @page {
+                    size: A4;
+                    margin: 10mm;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 0;
+                    text-align: center;
+                    background: white;
+                }
+
+                img {
+                    max-width: 100%;
+                    max-height: 277mm;
+                    object-fit: contain;
+                }
+
+                @media print {
+                    body {
+                        margin: 0;
+                    }
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <img id="receiptPrintImage"
+                 src="${imageURL}"
+                 alt="Resit Asal">
+
+            <script>
+
+                const img =
+                    document.getElementById('receiptPrintImage');
+
+                img.onload = function() {
+
+                    setTimeout(function() {
+                        window.print();
+                    }, 500);
+
+                };
+
+                img.onerror = function() {
+
+                    document.body.innerHTML =
+                        '<h3>Gagal memuatkan gambar resit. Sila semak akses Google Drive.</h3>';
+
+                };
+
+            <\/script>
+
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+}
 function openAddPuspakomModal(ambulanceId = '') {
 
     if (ambulances.length === 0) {
@@ -4423,5 +5327,6 @@ window.savePuspakom = async function(event) {
 </script>
 </body>
 </html>
+
 
 
